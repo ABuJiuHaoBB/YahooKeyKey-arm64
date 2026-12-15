@@ -3,7 +3,7 @@
 本專案將 Yahoo! 開源的「Yahoo! KeyKey」輸入法由 **Intel 版轉譯為 Apple Silicon（arm64）原生版**，
 在 Apple Silicon 上原生執行，不再依賴 Rosetta。支援 macOS 15.0（Sequoia）以上。
 
-> **穩定版聲明**：本版（**v0.1.6**，2026-10-09）為修復「軟體更新」背景下載後、本機測試通過的穩定版。
+> **穩定版聲明**：本版（**v0.1.7**，2026-12-15）為修復「安裝／升級後自建 DataTables 被清空」後、本機測試通過的穩定版。
 > 歡迎大家安裝使用；若遇到任何問題，請回報到本專案的 **GitHub Issues**。
 
 ## 安裝
@@ -15,6 +15,13 @@
 
 > **首次開啟提示**：本版為 adhoc 簽署（未公證）。若 macOS 跳出「unidentified developer」，
 > 在 Finder 對 App 按右鍵 →「打開」，或先執行 `xattr -cr "Yahoo! KeyKey.app"`。
+
+## 本版（v0.1.7，2026-12-15）
+
+- **修正 Issue #16：升級後自建的模組（DataTables）被清空**：
+  - 安裝／升級前，安裝器會先備份 `Contents/Resources/DataTables`（含使用者自建的 `.cin`，例如 `Generic/liu3.cin`）。
+  - 安裝後只補回「新版 App 沒有的」檔案，不覆蓋新版內建 `.cin`；備份暫存於 `/tmp/ykk-datatables-backup`，還原後自動清除。
+  - 使用者也可把自建 `.cin` 放在 `~/Library/Application Support/Yahoo! KeyKey/DataTables`（輸入法原生支援的使用者資料目錄），升級時不受影響。
 
 ## 本版（v0.1.6，2026-10-09）
 
