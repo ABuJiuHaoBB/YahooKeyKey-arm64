@@ -3,7 +3,7 @@
 本專案將 Yahoo! 開源的「Yahoo! KeyKey」輸入法由 **Intel 版轉譯為 Apple Silicon（arm64）原生版**，
 在 Apple Silicon 上原生執行，不再依賴 Rosetta。支援 macOS 15.0（Sequoia）以上。
 
-> **穩定版聲明**：本版（**v0.1.7**，2026-12-15）為修復「安裝／升級後自建 DataTables 被清空」後、本機測試通過的穩定版。
+> **穩定版聲明**：本版（**v0.1.8**，2026-12-16）為修復「安裝／升級後自建 DataTables 被清空」與「升級後殘留舊版 LaunchServices 註冊」後、本機測試通過的穩定版。
 > 歡迎大家安裝使用；若遇到任何問題，請回報到本專案的 **GitHub Issues**。
 
 ## 安裝
@@ -15,6 +15,14 @@
 
 > **首次開啟提示**：本版為 adhoc 簽署（未公證）。若 macOS 跳出「unidentified developer」，
 > 在 Finder 對 App 按右鍵 →「打開」，或先執行 `xattr -cr "Yahoo! KeyKey.app"`。
+
+## 本版（v0.1.8，2026-12-16）
+
+- **修正 Issue #14 的重複 input source（安裝後 Yahoo! KeyKey 出現多個）**：
+  - 安裝器 `preinstall` 會用登入使用者的 LaunchServices database，取消所有舊版 `Yahoo! KeyKey` 路徑註冊（archive/build/test 副本、舊 `~/Library/Input Methods` 等），只保留 `/Library/Input Methods` 新 App。
+  - 只取消註冊、不刪檔；升級後不會因舊註冊而出現多個 KeyKey。
+  - 仍保留 Issue #16 的 DataTables 備份／還原邏輯。
+- 倉頡選字順序與原版差異仍在 Issue #14 追蹤中（本版尚未處理）。
 
 ## 本版（v0.1.7，2026-12-15）
 
