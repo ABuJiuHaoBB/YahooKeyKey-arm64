@@ -3,7 +3,7 @@
 本專案將 Yahoo! 開源的「Yahoo! KeyKey」輸入法由 **Intel 版轉譯為 Apple Silicon（arm64）原生版**，
 在 Apple Silicon 上原生執行，不再依賴 Rosetta。支援 macOS 15.0（Sequoia）以上。
 
-> **穩定版聲明**：本版（**v0.1.8**，2026-12-16）為修復「安裝／升級後自建 DataTables 被清空」與「升級後殘留舊版 LaunchServices 註冊」後、本機測試通過的穩定版。
+> **穩定版聲明**：本版（**v0.1.9**，2026-12-16）為修復「安裝／升級後自建 DataTables 被清空」、殘留舊版 LaunchServices 註冊，並移除 legacy DotMacKit.framework 後、本機測試通過的穩定版。
 > 歡迎大家安裝使用；若遇到任何問題，請回報到本專案的 **GitHub Issues**。
 
 ## 安裝
@@ -15,6 +15,14 @@
 
 > **首次開啟提示**：本版為 adhoc 簽署（未公證）。若 macOS 跳出「unidentified developer」，
 > 在 Finder 對 App 按右鍵 →「打開」，或先執行 `xattr -cr "Yahoo! KeyKey.app"`。
+
+## 本版（v0.1.9，2026-12-16）
+
+- **移除 legacy DotMacKit.framework**：
+  - `Preferences.app` 內原本還帶著 `DotMacKit.framework`（i386/ppc，arm64 不相容），但 `Preferences` 並未在 runtime 載入；本版直接移除整個 framework 與內部的 `.MacMessageManager.app`。
+  - 偏好設定仍使用 arm64 stub（`Stubs/DotMacKit`），`Preferences`／`PhraseEditor` 仍是 arm64，啟動正常。
+  - 少了 `.MacMessageManager.app` 後，LaunchServices 不會再註冊這個巢狀 helper；搭配 v0.1.8 的 stale LS 清理，LS 只剩主 App、`Preferences.app`、`PhraseEditor.app` 三筆。
+- Issue #14 的倉頡選字順序仍待處理。
 
 ## 本版（v0.1.8，2026-12-16）
 
